@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment | TechAssess</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/questions.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="assessment-body">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">T</span> TechAssess<span class="brand-dot">.</span></a>
+    <div class="header-meta">TECHNICAL ASSESSMENT <span class="online-dot"></span> <b>Practice Mode</b></div>
+  </header>
+
+  <main class="assessment-container">
+    <a class="back-link" href="index.html">← Back to home</a>
+
+    <section id="setupPanel" class="setup-card">
+      <p class="eyebrow purple">BEFORE YOU BEGIN</p>
+      <h1>Assessment setup</h1>
+      <p class="muted">Enter your name and read the instructions.</p>
+      <label class="field-label" for="studentName">Your full name</label>
+      <input id="studentName" class="text-input" type="text" maxlength="60" placeholder="e.g. Sanket Zond" autocomplete="name">
+      <div class="instructions-box">
+        <h3>Instructions</h3>
+        <ul>
+          <li>This assessment contains 20 multiple-choice questions.</li>
+          <li>There are 5 questions each from Python, SQL, DSA and Aptitude.</li>
+          <li>You have 20 minutes to complete the assessment.</li>
+          <li>Each correct answer carries 5 marks. There is no negative marking.</li>
+          <li>You can move between questions and change answers before submitting.</li>
+          <li>Your result and answer review will appear after submission.</li>
+        </ul>
+      </div>
+      <button id="beginBtn" class="primary-btn button-btn">Begin Test <span>→</span></button>
+      <p id="setupError" class="error-text" role="alert"></p>
+    </section>
+
+    <section id="quizPanel" class="quiz-layout hidden">
+      <div class="quiz-main">
+        <div class="quiz-topline">
+          <div><p class="eyebrow purple">TECHNICAL KNOWLEDGE TEST</p><h1>Assessment in progress</h1></div>
+          <div class="timer-box"><span>TIME LEFT</span><strong id="timer">20:00</strong></div>
+        </div>
+        <div class="progress-row"><span id="progressText">Question 1 of 20</span><span id="answeredText">0 answered</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <article class="question-card">
+          <div class="question-meta"><span id="subjectTag" class="subject-tag">PYTHON</span><span id="questionNumber">QUESTION 01</span></div>
+          <h2 id="questionText">Question text</h2>
+          <div id="optionsList" class="options-list"></div>
+        </article>
+        <div class="question-actions">
+          <button id="prevBtn" class="secondary-btn">← Previous</button>
+          <button id="nextBtn" class="primary-btn button-btn">Next question →</button>
+        </div>
+      </div>
+      <aside class="question-sidebar">
+        <h3>Question navigator</h3>
+        <p class="muted small">Select a number to jump to that question.</p>
+        <div id="questionNav" class="question-nav"></div>
+        <div class="legend"><span><i class="legend-current"></i> Current</span><span><i class="legend-answered"></i> Answered</span><span><i class="legend-empty"></i> Unanswered</span></div>
+        <div class="sidebar-summary"><span>Answered</span><strong id="sideAnswered">0 / 20</strong></div>
+        <button id="submitBtn" class="submit-btn">Submit assessment</button>
+      </aside>
+    </section>
+  </main>
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card"><p class="eyebrow purple">FINAL CHECK</p><h2 id="confirmTitle">Submit your assessment?</h2><p id="confirmMessage" class="muted">You can no longer change your answers after submitting.</p><div class="modal-actions"><button id="cancelSubmit" class="secondary-btn">Go back</button><button id="confirmSubmit" class="primary-btn button-btn">Yes, submit</button></div></div>
+  </div>
+</body>
+</html>
